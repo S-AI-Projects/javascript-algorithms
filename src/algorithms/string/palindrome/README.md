@@ -37,9 +37,9 @@ npm test -- --runInBand src/algorithms/string/palindrome/__test__/isPalindrome.e
 The test executes the same example function shown below and asserts every displayed line:
 
 ```js
-import runPalindromeExample from '../example';
+import runPalindromeExample from './example';
 
-console.log(runPalindromeExample().join('\\n'));
+console.log(runPalindromeExample().join('\n'));
 ```
 
 For input `"abba"`, the trace is:
