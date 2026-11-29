@@ -133,16 +133,19 @@ def main():
             expected_success=False,
         )
         mutant_output = mutant.stdout
-        mutant["expected_failing_test"] = TEST_NAME
-        mutant["mutant_change"] = f"{ORIGINAL_LINE} -> {MUTANT_LINE}"
-        mutant["semantic_reason"] = (
+        mutant_record = records[-1]
+        mutant_record["expected_failing_test"] = TEST_NAME
+        mutant_record["mutant_change"] = f"{ORIGINAL_LINE} -> {MUTANT_LINE}"
+        mutant_record["semantic_reason"] = (
             "The mutant skips every other key character, breaking the "
             "row-major mapping."
         )
-        mutant["passed"] = (
-            mutant["returncode"] if "returncode" in mutant else mutant["exit_code"]
-        ) != 0 and TEST_NAME in mutant_output and "Expected:" in mutant_output
-        if not mutant["passed"]:
+        mutant_record["passed"] = (
+            mutant.returncode != 0
+            and TEST_NAME in mutant_output
+            and "Expected:" in mutant_output
+        )
+        if not mutant_record["passed"]:
             save("failed")
             return 1
     finally:
