@@ -7,7 +7,9 @@ import GraphVertex from '../../../data-structures/graph/GraphVertex';
  * @param {GraphVertex} vertexCandidate
  * @return {boolean}
  */
-function isSafe(adjacencyMatrix, verticesIndices, cycle, vertexCandidate) {
+// Let k be the current path length. Matrix/object lookups are O(1), while find()
+// may inspect all k path vertices: O(k) worst-case time and O(1) extra space.
+export function isSafe(adjacencyMatrix, verticesIndices, cycle, vertexCandidate) {
   const endVertex = cycle[cycle.length - 1];
 
   // Get end and candidate vertices indices in adjacency matrix.
