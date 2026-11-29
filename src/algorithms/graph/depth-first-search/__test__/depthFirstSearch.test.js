@@ -162,7 +162,7 @@ describe('depthFirstSearch', () => {
       expect(params.previousVertex).toEqual(leaveVertexParamsMap[callIndex].previousVertex);
     }
   });
-  
+
   it('uses missing callback defaults to finish a cyclic traversal without visiting an isolated vertex', () => {
     const graph = new Graph(true);
     const vertexA = new GraphVertex('A');
