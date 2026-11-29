@@ -87,4 +87,34 @@ describe('hamiltonianCycle', () => {
 
     expect(hamiltonianCycleSet.length).toBe(0);
   });
+  it('should accept the smallest valid isSafe input', () => {
+    const vertexA = new GraphVertex('A');
+    const vertexB = new GraphVertex('B');
+    const adjacencyMatrix = [
+      [Infinity, 1],
+      [Infinity, Infinity],
+    ];
+    const verticesIndices = { A: 0, B: 1 };
+    const cycle = [vertexA];
+
+    // Preconditions: a non-empty cycle is read at hamiltonianCycle.js:11;
+    // the edge lookup is read at lines 14-18; duplicate membership at line 23.
+    expect(isSafe(adjacencyMatrix, verticesIndices, cycle, vertexB)).toBe(true);
+  });
+
+  it('should accept an ordinary path candidate connected to the current end', () => {
+    const vertexA = new GraphVertex('A');
+    const vertexB = new GraphVertex('B');
+    const vertexC = new GraphVertex('C');
+    const vertexD = new GraphVertex('D');
+    const adjacencyMatrix = Array(4).fill(null).map(() => Array(4).fill(Infinity));
+    adjacencyMatrix[2][3] = 7;
+    const verticesIndices = { A: 0, B: 1, C: 2, D: 3 };
+    const cycle = [vertexA, vertexB, vertexC];
+
+    // Preconditions: cycle end and matrix indices are read at lines 11-18;
+    // the full path is scanned for duplicates at line 23.
+    expect(isSafe(adjacencyMatrix, verticesIndices, cycle, vertexD)).toBe(true);
+  });
+
 });
