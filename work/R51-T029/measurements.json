@@ -1,0 +1,65 @@
+{
+  "seed": 29029,
+  "sizes": [
+    16,
+    64,
+    256
+  ],
+  "measurements": [
+    {
+      "path_length_k": 16,
+      "repetitions": 5,
+      "iterations_per_repetition": 2000,
+      "samples_ns_per_call": [
+        240.604,
+        208.0835,
+        176.6875,
+        177.4585,
+        186.7915
+      ],
+      "median_ns_per_call": 186.7915,
+      "range_ns_per_call": [
+        176.6875,
+        240.604
+      ],
+      "expected_result": true
+    },
+    {
+      "path_length_k": 64,
+      "repetitions": 5,
+      "iterations_per_repetition": 2000,
+      "samples_ns_per_call": [
+        371.25,
+        361.667,
+        364.542,
+        362.2085,
+        368.6875
+      ],
+      "median_ns_per_call": 364.542,
+      "range_ns_per_call": [
+        361.667,
+        371.25
+      ],
+      "expected_result": true
+    },
+    {
+      "path_length_k": 256,
+      "repetitions": 5,
+      "iterations_per_repetition": 2000,
+      "samples_ns_per_call": [
+        348.5625,
+        286.521,
+        279.917,
+        311.604,
+        281.708
+      ],
+      "median_ns_per_call": 286.521,
+      "range_ns_per_call": [
+        279.917,
+        348.5625
+      ],
+      "expected_result": true
+    }
+  ],
+  "note": "Only repeated isSafe calls are timed; input construction and correctness assertions are outside the timed interval."
+}

@@ -6,8 +6,9 @@ import GraphVertex from '../../../data-structures/graph/GraphVertex';
  * @param {GraphVertex[]} cycle
  * @param {GraphVertex} vertexCandidate
  * @return {boolean}
+ * Time: O(k) worst-case, where k is cycle.length. Extra space: O(1).
  */
-function isSafe(adjacencyMatrix, verticesIndices, cycle, vertexCandidate) {
+export function isSafe(adjacencyMatrix, verticesIndices, cycle, vertexCandidate) {
   const endVertex = cycle[cycle.length - 1];
 
   // Get end and candidate vertices indices in adjacency matrix.
