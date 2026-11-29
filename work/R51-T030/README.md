@@ -1,25 +1,43 @@
-# R51-T030 — Hill cipher key matrix regression
+# R51-T030 — Hill cipher key-matrix regression
 
 ## Behavior under test
 
-The key-matrix builder in `hillCipher.js` is now a named export as an additive test seam; the existing `hillCipherEncrypt` and `hillCipherDecrypt` exports remain unchanged. `generateKeyMatrix(keyString)` accepts a string whose length is a perfect square and returns a square numeric matrix filled row-by-row. Each character is converted using its code point modulo the code point for `A`.
+The private `generateKeyMatrix(keyString)` helper in
+`src/algorithms/cryptography/hill-cipher/hillCipher.js` converts a key string
+whose length is a perfect square into a square numeric matrix. It consumes one
+character per cell in row-major order and maps each character to its code point
+modulo the code point for `A`. It does not mutate the input string and relies
+on the repository's `Matrix.generate` helper.
 
-The implementation derives both dimensions from `Math.sqrt(keyString.length)`. Therefore a rectangular key matrix is not supported by this string-based API. The tests deliberately assert rejection of a three-character key rather than applying rectangular-matrix expectations to it.
+The function is private, so the regression tests exercise it through the
+existing public `hillCipherEncrypt(message, keyString)` interface. No test-only
+export or production-code change is required. Rectangular matrices are not
+supported by this string-based interface because the matrix size is derived
+from the square root of the key length; the test preserves that rejection.
 
-## Explicit fixtures
+## Independently calculated fixtures
 
-| Input | Expected shape | Expected matrix |
-| --- | --- | --- |
-| `ABCD` | 2 × 2 | `[[0, 1], [2, 3]]` |
-| `C` | 1 × 1 | `[[2]]` |
-| `AABC` | 2 × 2 | `[[0, 0], [1, 2]]` |
-| `ABC` | invalid | Throws the documented non-square-length error |
+| Key | Expected matrix | Message vector | Expected ciphertext |
+| --- | --- | --- | --- |
+| `BCDE` | `[[1, 2], [3, 4]]` | `[0, 1]` (`AB`) | `CE` |
+| `D` | `[[3]]` | `[2]` (`C`) | `G` |
+| `AABC` | `[[0, 0], [1, 2]]` | `[0, 1]` (`AB`) | `AC` |
 
-The expected values are independently calculated from A → 0, B → 1, C → 2, D → 3. No determinant is relevant: this task tests key-matrix construction, not a determinant interface.
+For example, `[[1, 2], [3, 4]] × [0, 1] = [2, 4]`, which maps to
+`CE`. The zero-containing fixture gives `[[0, 0], [1, 2]] × [0, 1] = [0, 2]`,
+which maps to `AC`. A three-character key is rejected with the existing
+non-square-length error. The existing encryption and invalid-input tests are
+retained.
 
 ## Mutation experiment
 
-The focused test named **maps each key character to the expected matrix cell** protects the row-major character-index progression. The runner temporarily mutates the index increment from `keyStringIndex += 1` to `keyStringIndex += 2`. The original focused test must pass and the same named assertion must fail against that mutant. The runner restores the original source in a `finally` block; the mutant is never committed.
+The protected test is named
+**maps key characters to matrix cells in row-major order**. The plausible
+one-line mutant changes `keyStringIndex += 1` to `keyStringIndex += 2`,
+skipping every other key character. The runner first requires the original
+focused suite to pass, then runs that same named test against the temporary
+mutant and requires an assertion failure. The source is restored in a
+`finally` block; the mutant is never committed.
 
 ## Run
 
@@ -29,4 +47,8 @@ From the repository root:
 python3 work/R51-T030/check.py
 ```
 
-The runner installs the lockfile dependencies, runs lint, the focused Hill cipher tests, the deliberate mutation check, and the full Jest suite in non-watch mode. It records command output, exit codes, test/tool versions and results in `results.json`.
+The runner installs dependencies from the lockfile, runs lint, the focused
+Hill cipher tests, the targeted mutation check, and the full Jest suite in
+non-watch mode. It records commands, exit codes, output, fixture expectations,
+and runtime versions in `work/R51-T030/results.json`. Unexpected results exit
+non-zero.
