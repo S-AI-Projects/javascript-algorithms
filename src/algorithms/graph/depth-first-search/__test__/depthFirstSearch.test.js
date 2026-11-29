@@ -162,4 +162,41 @@ describe('depthFirstSearch', () => {
       expect(params.previousVertex).toEqual(leaveVertexParamsMap[callIndex].previousVertex);
     }
   });
+  
+  it('uses missing callback defaults to finish a cyclic traversal without visiting an isolated vertex', () => {
+    const graph = new Graph(true);
+    const vertexA = new GraphVertex('A');
+    const vertexB = new GraphVertex('B');
+    const vertexC = new GraphVertex('C');
+    const vertexD = new GraphVertex('D');
+
+    graph
+      .addEdge(new GraphEdge(vertexA, vertexB))
+      .addEdge(new GraphEdge(vertexB, vertexC))
+      .addEdge(new GraphEdge(vertexC, vertexA))
+      .addVertex(vertexD);
+
+    const originalGraphState = graph.toString();
+    const enterVertex = jest.fn();
+    const callbacks = { enterVertex };
+
+    // Missing allowTraversal and leaveVertex are supplied by initCallbacks.
+    expect(() => depthFirstSearch(graph, vertexA, callbacks)).not.toThrow();
+
+    const visitedKeys = enterVertex.mock.calls.map(([{ currentVertex }]) => currentVertex.getKey());
+    // The initial vertex is not pre-marked by the current traversal guard.
+    expect(visitedKeys).toEqual(['A', 'B', 'C', 'A']);
+    expect(visitedKeys).not.toContain('D');
+
+    // initCallbacks fills missing functions on the caller's object.
+    expect(callbacks.enterVertex).toBe(enterVertex);
+    expect(typeof callbacks.allowTraversal).toBe('function');
+    expect(typeof callbacks.leaveVertex).toBe('function');
+    expect(graph.toString()).toBe(originalGraphState);
+    expect(graph.getAllVertices()).toHaveLength(4);
+
+    // A subsequent call with all callbacks omitted remains valid.
+    expect(() => depthFirstSearch(graph, vertexA)).not.toThrow();
+    expect(graph.toString()).toBe(originalGraphState);
+  });
 });
