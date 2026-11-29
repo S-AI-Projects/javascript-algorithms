@@ -110,7 +110,12 @@ describe('hamiltonianCycle', () => {
     const vertexD = new GraphVertex('D');
     const adjacencyMatrix = Array(4).fill(null).map(() => Array(4).fill(Infinity));
     adjacencyMatrix[2][3] = 7;
-    const verticesIndices = { A: 0, B: 1, C: 2, D: 3 };
+    const verticesIndices = {
+      A: 0,
+      B: 1,
+      C: 2,
+      D: 3,
+    };
     const cycle = [vertexA, vertexB, vertexC];
 
     // Preconditions: cycle end and matrix indices are read at lines 11-18;
