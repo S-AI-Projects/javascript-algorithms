@@ -36,6 +36,7 @@ def test_count(output):
 def main():
     commands = [
         ["npm", "ci"],
+        ["npm", "run", "lint"],
         [
             "npm", "test", "--", "--runInBand", "--runTestsByPath",
             "src/algorithms/graph/hamiltonian-cycle/__test__/hamiltonianCycle.test.js",
