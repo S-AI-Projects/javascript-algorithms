@@ -87,6 +87,7 @@ describe('hamiltonianCycle', () => {
 
     expect(hamiltonianCycleSet.length).toBe(0);
   });
+
   it('should accept the smallest valid isSafe input', () => {
     const vertexA = new GraphVertex('A');
     const vertexB = new GraphVertex('B');
@@ -116,5 +117,4 @@ describe('hamiltonianCycle', () => {
     // the full path is scanned for duplicates at line 23.
     expect(isSafe(adjacencyMatrix, verticesIndices, cycle, vertexD)).toBe(true);
   });
-
 });
