@@ -96,8 +96,7 @@ def main():
             "The callback skips every other key character, so matrix cells no "
             "longer match the row-major character mapping."
         )
-        records.append(mutation_record)
-    finally:
+        mutation_record["passed"] = (\n            mutation_record["passed"]\n            and MUTATION_ASSERTION in mutation_record["output"]\n        )\n        records.append(mutation_record)\n    finally:
         SOURCE.write_text(original, encoding="utf-8")
 
     records.append(run(
