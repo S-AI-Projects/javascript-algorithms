@@ -1,3 +1,5 @@
+import isPalindrome from './isPalindrome';
+
 export default function runPalindromeExample() {
   const input = 'abba';
   let left = 0;
@@ -32,5 +34,3 @@ export default function runPalindromeExample() {
 
   return lines;
 }
-
-import isPalindrome from './isPalindrome';
