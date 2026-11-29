@@ -6,7 +6,7 @@ import GraphVertex from '../../../data-structures/graph/GraphVertex';
  * @param {GraphVertex[]} cycle
  * @param {GraphVertex} vertexCandidate
  * @return {boolean}
- * @complexity O(k) worst-case time, where k is cycle.length; O(1) extra space.
+ * Time: O(k) worst-case, where k is cycle.length. Extra space: O(1).
  */
 export function isSafe(adjacencyMatrix, verticesIndices, cycle, vertexCandidate) {
   const endVertex = cycle[cycle.length - 1];
